@@ -32,7 +32,7 @@ so the root-mean-square deviation of the sample mean is $\sigma/\sqrt{n}$: a hun
 
 ![Root-mean-square deviation against n](figures/deviation.svg)
 
-*Figure: $\log_{10}\sqrt{D_n}$ against $\log_{10} n$ for the sign, uniform and exponential steps ($R = 2000$, dots), with the lines $\log_{10}(\sigma/\sqrt{n})$ of slope $-1/2$.*
+*Figure: $\log_{10}\sqrt{D_n}$ against $\log_{10} n$ for the sign, uniform and exponential steps ($R = 2000$, dots), with the lines $\log_{10}(\sigma/\sqrt{n})$ of slope $-1/2$. The sign and exponential steps both have $\sigma = 1$, so their dots and lines lie on top of each other.*
 
 ![Running means of random walks](figures/paths.svg)
 

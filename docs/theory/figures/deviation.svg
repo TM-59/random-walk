@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Root-mean-square deviation of the sample mean</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0.4</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-3</text>
+<line x1="148.8" y1="44" x2="148.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="324.0" x2="700" y2="324.0" stroke="#e3e3e3"/>
+<text x="148.8" y="382" text-anchor="middle" fill="#444">0.8</text>
+<text x="62" y="328.0" text-anchor="end" fill="#444">-2.5</text>
+<line x1="227.5" y1="44" x2="227.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="284.0" x2="700" y2="284.0" stroke="#e3e3e3"/>
+<text x="227.5" y="382" text-anchor="middle" fill="#444">1.2</text>
+<text x="62" y="288.0" text-anchor="end" fill="#444">-2</text>
+<line x1="306.2" y1="44" x2="306.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="244.0" x2="700" y2="244.0" stroke="#e3e3e3"/>
+<text x="306.2" y="382" text-anchor="middle" fill="#444">1.6</text>
+<text x="62" y="248.0" text-anchor="end" fill="#444">-1.5</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">2</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">-1</text>
+<line x1="463.8" y1="44" x2="463.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="164.0" x2="700" y2="164.0" stroke="#e3e3e3"/>
+<text x="463.8" y="382" text-anchor="middle" fill="#444">2.4</text>
+<text x="62" y="168.0" text-anchor="end" fill="#444">-0.5</text>
+<line x1="542.5" y1="44" x2="542.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="124.0" x2="700" y2="124.0" stroke="#e3e3e3"/>
+<text x="542.5" y="382" text-anchor="middle" fill="#444">2.8</text>
+<text x="62" y="128.0" text-anchor="end" fill="#444">0</text>
+<line x1="621.2" y1="44" x2="621.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="84.0" x2="700" y2="84.0" stroke="#e3e3e3"/>
+<text x="621.2" y="382" text-anchor="middle" fill="#444">3.2</text>
+<text x="62" y="88.0" text-anchor="end" fill="#444">0.5</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">3.6</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">1</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">log10 n</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">log10 sqrt(D_n)</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<circle cx="85.2" cy="142.6" r="3.5" fill="#d62728"/>
+<circle cx="188.1" cy="163.6" r="3.5" fill="#d62728"/>
+<circle cx="282.1" cy="183.6" r="3.5" fill="#d62728"/>
+<circle cx="385.0" cy="204.3" r="3.5" fill="#d62728"/>
+<circle cx="478.9" cy="223.6" r="3.5" fill="#d62728"/>
+<circle cx="581.9" cy="244.0" r="3.5" fill="#d62728"/>
+<circle cx="675.8" cy="263.1" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="85.2,143.1 675.8,263.1 "/>
+<circle cx="85.2" cy="186.5" r="3.5" fill="#2ca02c"/>
+<circle cx="188.1" cy="206.8" r="3.5" fill="#2ca02c"/>
+<circle cx="282.1" cy="226.2" r="3.5" fill="#2ca02c"/>
+<circle cx="385.0" cy="247.4" r="3.5" fill="#2ca02c"/>
+<circle cx="478.9" cy="265.8" r="3.5" fill="#2ca02c"/>
+<circle cx="581.9" cy="286.2" r="3.5" fill="#2ca02c"/>
+<circle cx="675.8" cy="305.9" r="3.5" fill="#2ca02c"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="85.2,186.3 675.8,306.3 "/>
+<circle cx="85.2" cy="142.9" r="3.5" fill="#1f77b4"/>
+<circle cx="188.1" cy="164.7" r="3.5" fill="#1f77b4"/>
+<circle cx="282.1" cy="183.5" r="3.5" fill="#1f77b4"/>
+<circle cx="385.0" cy="204.6" r="3.5" fill="#1f77b4"/>
+<circle cx="478.9" cy="223.5" r="3.5" fill="#1f77b4"/>
+<circle cx="581.9" cy="243.7" r="3.5" fill="#1f77b4"/>
+<circle cx="675.8" cy="263.7" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="85.2,143.1 675.8,263.1 "/>
+</g>
+<rect x="470" y="48" width="224" height="116" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<circle cx="484" cy="60" r="4" fill="#d62728"/><text x="498" y="64" fill="#222">sign step</text>
+<line x1="476" y1="78" x2="492" y2="78" stroke="#d62728" stroke-width="2"/><text x="498" y="82" fill="#222">sigma / sqrt(n), sign</text>
+<circle cx="484" cy="96" r="4" fill="#2ca02c"/><text x="498" y="100" fill="#222">uniform step</text>
+<line x1="476" y1="114" x2="492" y2="114" stroke="#2ca02c" stroke-width="2"/><text x="498" y="118" fill="#222">sigma / sqrt(n), uniform</text>
+<circle cx="484" cy="132" r="4" fill="#1f77b4"/><text x="498" y="136" fill="#222">exponential step</text>
+<line x1="476" y1="150" x2="492" y2="150" stroke="#1f77b4" stroke-width="2"/><text x="498" y="154" fill="#222">sigma / sqrt(n), exponential</text>
+</svg>
