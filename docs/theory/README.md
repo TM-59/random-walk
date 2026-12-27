@@ -10,6 +10,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 ## Pages
 
 1. [The law of large numbers](01-law-of-large-numbers.md) — the uniform generator and the Kolmogorov–Smirnov test, the mean-square deviation $\sigma^2/n$, Chebyshev's inequality and the weak law
+2. [The central limit theorem](02-central-limit-theorem.md) — standardised sums against the normal law, the Kolmogorov–Smirnov test, the Berry–Esseen rate
 
 ## How the pieces depend on each other
 
@@ -17,6 +18,8 @@ Why the program is correct, from the repository alone: every theorem the code re
 flowchart TD
     S01["S01 the generator gives independent uniform numbers"] --> S02["S02 mean-square deviation of the sample mean is sigma^2 / n"]
     S02 --> S03["S03 Chebyshev: P(|mean - mu| >= eps) <= sigma^2 / (n eps^2) -> 0"]
+    S02 --> S04["S04 standardised sums tend to the normal law"]
+    S04 --> S05["S05 Berry-Esseen: the distance is at most C rho / (sigma^3 sqrt n)"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -26,6 +29,8 @@ flowchart TD
 | S01 | The generator's numbers behave as independent uniform draws on $[0, 1)$: their mean and variance are $1/2$ and $1/12$ within the central-limit band, and the Kolmogorov–Smirnov distance $D_n$ satisfies $\sqrt{n} D_n < 1.628$, the 1 % critical value of Kolmogorov's limit law | [1](01-law-of-large-numbers.md) | `figures/uniform.svg` | `src/walk.c#rng_seed`, `src/walk.c#rng_next`, `src/walk.c#rng_uniform`, `src/walk.c#ks_uniform` | `tests/test_walk.c#test_uniform_moments`, `tests/test_walk.c#test_kolmogorov_smirnov_distance` |
 | S02 | $\mathrm{E}(\bar X_n - \mu)^2 = \sigma^2/n$: the root-mean-square deviation of the sample mean shrinks like $\sigma/\sqrt{n}$ | [1](01-law-of-large-numbers.md) | `figures/deviation.svg`, `figures/paths.svg` | `src/walk.c#step_draw`, `src/walk.c#sample_mean`, `src/walk.c#lln_deviation` | `tests/test_walk.c#test_deviation_shrinks_like_one_over_root_n`, `tests/test_walk.c#test_deviation_slope_is_minus_one_half` |
 | S03 | Chebyshev: $P(\lvert \bar X_n - \mu \rvert \ge \varepsilon) \le \sigma^2/(n \varepsilon^2)$, so the probability tends to 0 for every $\varepsilon > 0$ (the weak law of large numbers) | [1](01-law-of-large-numbers.md) | `figures/chebyshev.svg` | `src/walk.c#lln_deviation` | `tests/test_walk.c#test_chebyshev_bound_and_weak_law` |
+| S04 | $P\big((S_n - n\mu)/(\sigma\sqrt{n}) \le z\big) \to \Phi(z)$: standardised sums of any step with finite variance pass a Kolmogorov–Smirnov test of normality once $n$ is large | [2](02-central-limit-theorem.md) | `figures/clt-cdf.svg`, `figures/clt-ks.svg` | `src/clt.c#clt_sample`, `src/clt.c#ks_normal`, `src/clt.c#normal_cdf` | `tests/test_clt.c#test_normal_distribution_function`, `tests/test_clt.c#test_sums_pass_the_normality_test_as_n_grows`, `tests/test_clt.c#test_standardised_sums_have_mean_zero_and_variance_one` |
+| S05 | Berry–Esseen: $d_n = \sup_z \lvert P(Z_n \le z) - \Phi(z) \rvert \le 0.4748\,\rho/(\sigma^3\sqrt{n})$; $\sqrt{n}\,d_n$ tends to $1/\sqrt{2\pi}$ for the sign step and to $1/(3\sqrt{2\pi})$ for the exponential step | [2](02-central-limit-theorem.md) | `figures/clt-distance.svg` | `src/clt.c#clt_distance` | `tests/test_clt.c#test_exact_distance_for_few_steps`, `tests/test_clt.c#test_distance_falls_like_one_over_root_n`, `tests/test_clt.c#test_berry_esseen_bound`, `tests/test_clt.c#test_sampled_distance_follows_the_exact_one` |
 
 ## Checks and tolerances
 
@@ -38,6 +43,13 @@ Each sample is a run of the seeded generator. For S02 and S03 the deviation of $
 | `test_deviation_shrinks_like_one_over_root_n` | $n D_n/\sigma^2$ for the three steps and $n = 10, 100, 1000, 10\,000$ | within the band $1 \pm 4\sqrt{(\kappa_n - 1)/R}$ |
 | `test_deviation_slope_is_minus_one_half` | least-squares slope of $\log_{10}\sqrt{D_n}$ against $\log_{10} n$ over the four $n$, for the three steps | within 0.03 of $-1/2$ |
 | `test_chebyshev_bound_and_weak_law` | sign step, $\varepsilon = 0.1$, $n = 100, 1000, 10\,000$: $F_n$ against $\sigma^2/(n\varepsilon^2)$; $F_n$ does not increase with $n$; $F_{10\,000}$ | $F_n \le$ bound; non-increasing; $\le 0.001$ |
+| `test_normal_distribution_function` | $\Phi$ at 0, 1.95996 and −2.32635 against 0.5, 0.975 and 0.01 | $1 \times 10^{-15}$, $1 \times 10^{-14}$ |
+| `test_sums_pass_the_normality_test_as_n_grows` | $\sqrt{R}\,D$ of $R = 2000$ standardised sums, three steps, $n = 1$ and $n = 10\,000$ | $> 1.628$; $\le 1.628$ (1 % point) |
+| `test_standardised_sums_have_mean_zero_and_variance_one` | $N = 80\,000$ sums of 100 steps over 40 seeds, three steps: mean and variance | $4/\sqrt{N}$; $4\sqrt{(\kappa_n - 1)/N}$ |
+| `test_sampled_distance_follows_the_exact_one` | $D$ of 2000 sums against the exact $d_n$, sign and exponential step, $n = 1, 4, 16, 64$ | $1.950/\sqrt{R}$ (0.1 % point) |
+| `test_exact_distance_for_few_steps` | $d_1$, $d_2$ of the sign step and $d_1$ of the exponential step against 0.34134, 1/4 and 0.15866 | $1 \times 10^{-12}$ (relative) |
+| `test_distance_falls_like_one_over_root_n` | $\sqrt{n}\,d_n$ at $n = 10\,000$ against $1/\sqrt{2\pi}$ and $1/(3\sqrt{2\pi})$ | $1 \times 10^{-4}$; $1 \times 10^{-3}$ (relative) |
+| `test_berry_esseen_bound` | largest $\sqrt{n}\,d_n$ over $n \le 300$ against $0.4748\,\rho$ with $\rho = 1$ and $12/e - 2$ | $\le$ bound |
 
 ## Public functions that state no law
 
