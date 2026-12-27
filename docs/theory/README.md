@@ -14,6 +14,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 3. [Recurrence of random walks](03-recurrence.md) — visits and first returns, sure return in one and two dimensions, the return probability 0.3405 in three
 4. [The gambler's ruin](04-gamblers-ruin.md) — the probability of ruin and the length of the game
 5. [The stationary distribution of a Markov chain](05-markov-chain.md) — the stationary distribution, the second eigenvalue as the rate of convergence, averages along one run
+6. [Brownian motion and quadratic variation](06-brownian-motion.md) — paths on a mesh, the quadratic variation $t$, the infinite total variation
 
 ## How the pieces depend on each other
 
@@ -31,6 +32,9 @@ flowchart TD
     S01 --> S11["S11 one stationary distribution, pi P = pi"]
     S11 --> S12["S12 the distance from pi shrinks like lambda^t"]
     S12 --> S13["S13 averages along a run: variance times (1 + lambda) / (1 - lambda)"]
+    S04 --> S14["S14 Brownian motion: independent normal increments, covariance min(s, t)"]
+    S14 --> S15["S15 the squared steps add up to t on every path"]
+    S15 --> S16["S16 the absolute steps add up to infinity"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -50,6 +54,9 @@ flowchart TD
 | S11 | An irreducible finite chain has exactly one $\pi$ with $\pi P = \pi$: $(b, a)/(a+b)$ for two states, uniform on the ring, binomial for Ehrenfest's urn | [5](05-markov-chain.md) | `figures/markov-stationary.svg` | `src/markov.c#markov_stationary`, `src/markov.c#markov_step`, `src/markov.c#markov_run` | `tests/test_markov.c#test_stationary_distribution` |
 | S12 | The distance from $\pi$ falls like $\lambda^t$, $\lambda$ the second largest modulus of an eigenvalue: 0.6, 0.8117 and 0.9 for the three chains | [5](05-markov-chain.md) | `figures/markov-rate.svg` | `src/markov.c#markov_second_eigenvalue`, `src/markov.c#markov_distance` | `tests/test_markov.c#test_second_eigenvalue`, `tests/test_markov.c#test_distance_shrinks_by_the_second_eigenvalue`, `tests/test_markov.c#test_empirical_distribution_converges_at_the_predicted_rate` |
 | S13 | The time share of a state along one run has $n\,\mathrm{Var} \to \pi_0\pi_1(1+\lambda)/(1-\lambda)$ | [5](05-markov-chain.md) | `figures/markov-variance.svg` | `src/markov.c#markov_run` | `tests/test_markov.c#test_variance_of_the_time_average` |
+| S14 | Brownian motion has independent increments $N(0, t - s)$ and covariance $\min(s, t)$; halving the mesh with normal midpoints of variance $h/4$ keeps this law | [6](06-brownian-motion.md) | `figures/brownian-refine.svg` | `src/brownian.c#normal_draw`, `src/brownian.c#brownian_path`, `src/brownian.c#brownian_refine` | `tests/test_brownian.c#test_normal_draws`, `tests/test_brownian.c#test_covariance_is_the_smaller_time` |
+| S15 | $Q_n = \sum(\Delta B)^2 \to t$ with $\mathrm{E}(Q_n - t)^2 = 2t^2/n$ | [6](06-brownian-motion.md) | `figures/brownian-quadratic.svg` | `src/brownian.c#quadratic_variation` | `tests/test_brownian.c#test_quadratic_variation_at_a_fine_mesh`, `tests/test_brownian.c#test_quadratic_variation_error_falls_like_one_over_root_n` |
+| S16 | $\sum\lvert\Delta B\rvert$ has mean $\sqrt{2nt/\pi}$ and diverges, while a smooth function has finite total and zero quadratic variation | [6](06-brownian-motion.md) | `figures/brownian-variation.svg` | `src/brownian.c#total_variation`, `src/brownian.c#quadratic_variation` | `tests/test_brownian.c#test_total_variation_diverges`, `tests/test_brownian.c#test_smooth_function_has_no_quadratic_variation` |
 
 ## Checks and tolerances
 
@@ -86,6 +93,12 @@ Each sample is a run of the seeded generator. For S02 and S03 the deviation of $
 | `test_distance_shrinks_by_the_second_eigenvalue` | $d(t)$ of two states against $0.25 \cdot 0.6^t$; $d(t+1)/d(t)$ of the ring at $t = 40$ and of the urn at $t = 100$ against $\lambda$ | $1 \times 10^{-10}$; $1 \times 10^{-8}$; $1 \times 10^{-4}$ (relative) |
 | `test_empirical_distribution_converges_at_the_predicted_rate` | a million runs of two states: share in state 0 after 1 to 5 steps; the rate from step 1 to step 5 against 0.6 | 4 standard errors; 2.2 % (4 standard errors) |
 | `test_variance_of_the_time_average` | 4000 stationary runs of 1000 steps: mean and $n$ times the variance of the time share; above 3 times the value of independent draws | 4 standard errors; $4\sqrt{2/4000}$ (relative) |
+| `test_normal_draws` | $\sqrt{n} D_n$ of 100 000 normal draws, 3 seeds | $\le 1.628$ (1 % point) |
+| `test_covariance_is_the_smaller_time` | mean of $B_sB_t$ over 50 000 paths against $\min(s, t)$, 36 pairs, forward and refined paths | 4 standard errors |
+| `test_quadratic_variation_at_a_fine_mesh` | $Q_n$ of one path with $n = 2^{20}$ against $t = 1$, 2.5, 0.2 | 1 %; $4\sqrt{2/n} = 0.55$ % |
+| `test_quadratic_variation_error_falls_like_one_over_root_n` | 2000 refined paths, $n = 1, 4, \dots, 1024$: mean and mean square of $Q_n - t$ against 0 and $2t^2/n$ | 4 standard errors; $4\sqrt{(\kappa_n - 1)/2000}$ (relative) |
+| `test_total_variation_diverges` | $V_n$ for $n = 2^8$ to $2^{20}$ against $\sqrt{2nt/\pi}$; grows | $4\sqrt{(\pi/2 - 1)/n}$ (relative); strictly |
+| `test_smooth_function_has_no_quadratic_variation` | $\sin s$ on $[0, 1]$, $n = 1000$: $nQ_n$ against $1/2 + \sin(2)/4$; $V_n$ against $\sin 1$ | $1 \times 10^{-5}$; $1 \times 10^{-12}$ (relative) |
 
 ## Public functions that state no law
 
