@@ -1,8 +1,10 @@
 /* Regenerates the figures of docs/theory and the measured values quoted there:
  *   ./theory_figs docs/theory/figures
+ * The figures of page 1 are here; each further model has its own tests/figs_<model>.c.
  * Every random number comes from src/walk.c with a fixed seed; nothing is drawn by hand. */
 #include "../src/svg.h"
 #include "../src/walk.h"
+#include "figs.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -13,9 +15,9 @@ static const double MU[3] = {0.0, 0.5, 1.0};
 static const double VAR[3] = {1.0, 1.0 / 12, 1.0};
 static const char *KIND[3] = {"sign", "uniform", "exponential"};
 static char dir[512];
-static FILE *values;
+FILE *values;
 
-static const char *path(const char *name)
+const char *fig_path(const char *name)
 {
     static char buf[600];
     snprintf(buf, sizeof buf, "%s/%s", dir, name);
@@ -55,7 +57,7 @@ static int uniform(void)
                    {"upper band, 2 sd", lx, hi, 2, "#aaaaaa", SVG_LINE}};
     Chart c = {"Uniform numbers: counts in 20 bins", "u", "count (thousands)", 0, 1, 4.6, 5.6, NULL,
                0, 5};
-    return svg_plot(path("uniform.svg"), &c, s, 4);
+    return svg_plot(fig_path("uniform.svg"), &c, s, 4);
 }
 
 /* S02: log10 sqrt(D_n) against log10 n for the three steps, with sigma / sqrt(n). */
@@ -89,7 +91,7 @@ static int deviation(void)
     }
     Chart c = {"Root-mean-square deviation of the sample mean", "log10 n",
                "log10 sqrt(D_n)", 0.4, 3.6, -3, 1, NULL, 0, 8};
-    return svg_plot(path("deviation.svg"), &c, s, 6);
+    return svg_plot(fig_path("deviation.svg"), &c, s, 6);
 }
 
 /* S02: running means of five simple random walks against log10 n. */
@@ -128,7 +130,7 @@ static int paths(void)
     s[P + 1] = (Series){"-3 / sqrt(n)", x, down, M + 1, "#555555", SVG_LINE};
     Chart c = {"Running means of simple random walks", "log10 n", "S_n / n", 1, 5, -1, 1.4, NULL,
                0, 8};
-    return svg_plot(path("paths.svg"), &c, s, P + 2);
+    return svg_plot(fig_path("paths.svg"), &c, s, P + 2);
 }
 
 /* S03: the frequency of |S_n / n| >= 0.1, Chebyshev's bound and the normal approximation. */
@@ -158,7 +160,7 @@ static int chebyshev(void)
                    {"frequency over 2000 walks", nx, fy, K, "#d62728", SVG_DOTS}};
     Chart c = {"Frequency of |S_n / n| >= 0.1", "log10 n", "frequency", 1, 3.5, 0, 1.3, NULL, 0,
                5};
-    return svg_plot(path("chebyshev.svg"), &c, s, 3);
+    return svg_plot(fig_path("chebyshev.svg"), &c, s, 3);
 }
 
 int main(int argc, char **argv)
@@ -168,7 +170,7 @@ int main(int argc, char **argv)
         return 2;
     }
     strcpy(dir, argv[1]);
-    values = fopen(path("values.md"), "w");
+    values = fopen(fig_path("values.md"), "w");
     if (!values) {
         perror("values.md");
         return 1;
@@ -177,7 +179,7 @@ int main(int argc, char **argv)
                     "do not edit by hand.\n\nR = %d replications per point; every seed is fixed.\n\n"
                     "| Figure | Point | Value |\n|---|---|---|\n",
             REPS);
-    int bad = uniform() | deviation() | paths() | chebyshev();
+    int bad = uniform() | deviation() | paths() | chebyshev() | figs_clt() | figs_polya();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;
