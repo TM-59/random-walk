@@ -42,3 +42,73 @@ R = 2000 replications per point; every seed is fixed.
 | chebyshev | n = 1000 | frequency 0.0025, bound 0.1000, normal 0.0016 |
 | chebyshev | n = 2000 | frequency 0.0000, bound 0.0500, normal 0.0000 |
 | chebyshev | n = 3000 | frequency 0.0000, bound 0.0333, normal 0.0000 |
+| clt cdf | exponential, n = 1 | D = 0.1587, sqrt(R) D = 7.096 |
+| clt cdf | exponential, n = 4 | D = 0.0842, sqrt(R) D = 3.766 |
+| clt cdf | exponential, n = 1000 | D = 0.0248, sqrt(R) D = 1.110 |
+| clt ks | sign, n = 1 | sqrt(R) D = 15.578 |
+| clt ks | sign, n = 2 | sqrt(R) D = 11.784 |
+| clt ks | sign, n = 5 | sqrt(R) D = 7.788 |
+| clt ks | sign, n = 10 | sqrt(R) D = 7.267 |
+| clt ks | sign, n = 22 | sqrt(R) D = 4.204 |
+| clt ks | sign, n = 46 | sqrt(R) D = 2.950 |
+| clt ks | sign, n = 100 | sqrt(R) D = 2.348 |
+| clt ks | sign, n = 215 | sqrt(R) D = 1.608 |
+| clt ks | sign, n = 464 | sqrt(R) D = 2.249 |
+| clt ks | sign, n = 1000 | sqrt(R) D = 1.148 |
+| clt ks | sign, n = 2154 | sqrt(R) D = 1.410 |
+| clt ks | sign, n = 4642 | sqrt(R) D = 0.879 |
+| clt ks | sign, n = 10000 | sqrt(R) D = 1.509 |
+| clt ks | uniform, n = 1 | sqrt(R) D = 3.496 |
+| clt ks | uniform, n = 2 | sqrt(R) D = 1.500 |
+| clt ks | uniform, n = 5 | sqrt(R) D = 0.825 |
+| clt ks | uniform, n = 10 | sqrt(R) D = 0.670 |
+| clt ks | uniform, n = 22 | sqrt(R) D = 0.928 |
+| clt ks | uniform, n = 46 | sqrt(R) D = 0.618 |
+| clt ks | uniform, n = 100 | sqrt(R) D = 0.843 |
+| clt ks | uniform, n = 215 | sqrt(R) D = 0.675 |
+| clt ks | uniform, n = 464 | sqrt(R) D = 0.948 |
+| clt ks | uniform, n = 1000 | sqrt(R) D = 0.799 |
+| clt ks | uniform, n = 2154 | sqrt(R) D = 0.927 |
+| clt ks | uniform, n = 4642 | sqrt(R) D = 0.748 |
+| clt ks | uniform, n = 10000 | sqrt(R) D = 0.823 |
+| clt ks | exponential, n = 1 | sqrt(R) D = 7.095 |
+| clt ks | exponential, n = 2 | sqrt(R) D = 4.496 |
+| clt ks | exponential, n = 5 | sqrt(R) D = 3.021 |
+| clt ks | exponential, n = 10 | sqrt(R) D = 2.056 |
+| clt ks | exponential, n = 22 | sqrt(R) D = 1.420 |
+| clt ks | exponential, n = 46 | sqrt(R) D = 1.737 |
+| clt ks | exponential, n = 100 | sqrt(R) D = 1.078 |
+| clt ks | exponential, n = 215 | sqrt(R) D = 0.856 |
+| clt ks | exponential, n = 464 | sqrt(R) D = 0.803 |
+| clt ks | exponential, n = 1000 | sqrt(R) D = 0.831 |
+| clt ks | exponential, n = 2154 | sqrt(R) D = 1.114 |
+| clt ks | exponential, n = 4642 | sqrt(R) D = 0.766 |
+| clt ks | exponential, n = 10000 | sqrt(R) D = 0.477 |
+| clt distance | sign, n = 1 | d_n = 0.341345, sqrt(n) d_n = 0.341345 (limit 0.398942) |
+| clt distance | sign, n = 2 | d_n = 0.250000, sqrt(n) d_n = 0.353553 (limit 0.398942) |
+| clt distance | sign, n = 4 | d_n = 0.187500, sqrt(n) d_n = 0.375000 (limit 0.398942) |
+| clt distance | sign, n = 8 | d_n = 0.136719, sqrt(n) d_n = 0.386699 (limit 0.398942) |
+| clt distance | sign, n = 16 | d_n = 0.098190, sqrt(n) d_n = 0.392761 (limit 0.398942) |
+| clt distance | sign, n = 32 | d_n = 0.069975, sqrt(n) d_n = 0.395838 (limit 0.398942) |
+| clt distance | sign, n = 64 | d_n = 0.049673, sqrt(n) d_n = 0.397387 (limit 0.398942) |
+| clt distance | sign, n = 128 | d_n = 0.035193, sqrt(n) d_n = 0.398164 (limit 0.398942) |
+| clt distance | sign, n = 256 | d_n = 0.024910, sqrt(n) d_n = 0.398553 (limit 0.398942) |
+| clt distance | sign, n = 512 | d_n = 0.017622, sqrt(n) d_n = 0.398748 (limit 0.398942) |
+| clt distance | sign, n = 1024 | d_n = 0.012464, sqrt(n) d_n = 0.398845 (limit 0.398942) |
+| clt distance | sign, n = 2048 | d_n = 0.008814, sqrt(n) d_n = 0.398894 (limit 0.398942) |
+| clt distance | sign, n = 4096 | d_n = 0.006233, sqrt(n) d_n = 0.398918 (limit 0.398942) |
+| clt distance | sign, n = 8192 | d_n = 0.004408, sqrt(n) d_n = 0.398930 (limit 0.398942) |
+| clt distance | exponential, n = 1 | d_n = 0.158655, sqrt(n) d_n = 0.158655 (limit 0.132981) |
+| clt distance | exponential, n = 2 | d_n = 0.094462, sqrt(n) d_n = 0.133590 (limit 0.132981) |
+| clt distance | exponential, n = 4 | d_n = 0.066700, sqrt(n) d_n = 0.133400 (limit 0.132981) |
+| clt distance | exponential, n = 8 | d_n = 0.047100, sqrt(n) d_n = 0.133219 (limit 0.132981) |
+| clt distance | exponential, n = 16 | d_n = 0.033277, sqrt(n) d_n = 0.133107 (limit 0.132981) |
+| clt distance | exponential, n = 32 | d_n = 0.023519, sqrt(n) d_n = 0.133041 (limit 0.132981) |
+| clt distance | exponential, n = 64 | d_n = 0.016627, sqrt(n) d_n = 0.133013 (limit 0.132981) |
+| clt distance | exponential, n = 128 | d_n = 0.011755, sqrt(n) d_n = 0.132996 (limit 0.132981) |
+| clt distance | exponential, n = 256 | d_n = 0.008312, sqrt(n) d_n = 0.132984 (limit 0.132981) |
+| clt distance | exponential, n = 512 | d_n = 0.005877, sqrt(n) d_n = 0.132982 (limit 0.132981) |
+| clt distance | exponential, n = 1024 | d_n = 0.004156, sqrt(n) d_n = 0.132981 (limit 0.132981) |
+| clt distance | exponential, n = 2048 | d_n = 0.002938, sqrt(n) d_n = 0.132981 (limit 0.132981) |
+| clt distance | exponential, n = 4096 | d_n = 0.002078, sqrt(n) d_n = 0.132981 (limit 0.132981) |
+| clt distance | exponential, n = 8192 | d_n = 0.001469, sqrt(n) d_n = 0.132981 (limit 0.132981) |

@@ -14,7 +14,7 @@ $$Z_n = \frac{S_n - n\mu}{\sigma\sqrt{n}}, \qquad P(Z_n \le z) \xrightarrow[n \t
 
 ![Kolmogorov-Smirnov statistic against n](figures/clt-ks.svg)
 
-*Figure: $\sqrt{R}\,D$ for the three steps against $\log_{10} n$, $D$ the Kolmogorov–Smirnov distance between $R = 2000$ standardised sums and the normal law. Above the dashed level of 1.628 the hypothesis "normal" is rejected at the 1 % level.*
+*Figure: $\sqrt{R}\,D$ for the three steps against $\log_{10} n$, $D$ the Kolmogorov–Smirnov distance between $R = 2000$ standardised sums and the normal law. Above the grey level of 1.628 the hypothesis "normal" is rejected at the 1 % level.*
 
 **Assumptions and where they break.** Independence and a finite variance. Sums of Cauchy steps do not get closer to a normal law for any $n$. For every fixed $n$ the sum of these steps is *not* normal: a test with enough replications rejects it, so "passes the test" depends on $R$ as well as on $n$ (S05 gives the exchange rate).
 
@@ -34,7 +34,7 @@ The rate $1/\sqrt{n}$ is attained. For the sign step $\sqrt{n}\,d_n \to 1/\sqrt{
 
 ![Exact distance from the normal law against n](figures/clt-distance.svg)
 
-*Figure: $\log_{10} d_n$ of the sign and exponential steps from the exact distribution of the sum (dots) and the lines $0.3989/\sqrt{n}$ and $0.1330/\sqrt{n}$. The dots of the sign step are at even $n$.*
+*Figure: $\log_{10} d_n$ of the sign and exponential steps from the exact distribution of the sum (dots) and the lines $0.3989/\sqrt{n}$ and $0.1330/\sqrt{n}$. The dots are at $n = 1, 2, 4, \dots, 8192$.*
 
 **Assumptions and where they break.** A finite third moment. The constant 0.4748 is the one proved by Shevtsova (2011); the best possible constant is at least 0.4097. For the symmetric uniform step $\gamma = 0$ and there is no lattice, and $d_n$ falls faster, like $1/n$.
 
