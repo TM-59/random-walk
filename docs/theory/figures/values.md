@@ -209,3 +209,28 @@ R = 2000 replications per point; every seed is fixed.
 | markov variance | n = 1000 | n Var = 0.7188, formula 0.7486 |
 | markov variance | n = 3162 | n Var = 0.7671, formula 0.7496 |
 | markov variance | n = 10000 | n Var = 0.7640, formula 0.7499 |
+| brownian variation | path 1, n = 2^0 | Q = 0.447137, V = 0.669 (mean 0.798) |
+| brownian variation | path 1, n = 2^5 | Q = 1.112252, V = 4.512 (mean 4.514) |
+| brownian variation | path 1, n = 2^10 | Q = 0.968665, V = 25.360 (mean 25.532) |
+| brownian variation | path 1, n = 2^15 | Q = 0.995072, V = 143.780 (mean 144.433) |
+| brownian variation | path 1, n = 2^20 | Q = 0.998316, V = 816.460 (mean 817.034) |
+| brownian variation | path 2, n = 2^0 | Q = 1.256379, V = 1.121 (mean 0.798) |
+| brownian variation | path 2, n = 2^5 | Q = 1.014546, V = 4.780 (mean 4.514) |
+| brownian variation | path 2, n = 2^10 | Q = 1.042650, V = 25.941 (mean 25.532) |
+| brownian variation | path 2, n = 2^15 | Q = 0.995566, V = 143.827 (mean 144.433) |
+| brownian variation | path 2, n = 2^20 | Q = 0.998165, V = 816.432 (mean 817.034) |
+| brownian variation | path 3, n = 2^0 | Q = 0.393304, V = 0.627 (mean 0.798) |
+| brownian variation | path 3, n = 2^5 | Q = 1.271700, V = 5.005 (mean 4.514) |
+| brownian variation | path 3, n = 2^10 | Q = 0.994581, V = 25.880 (mean 25.532) |
+| brownian variation | path 3, n = 2^15 | Q = 1.004027, V = 144.677 (mean 144.433) |
+| brownian variation | path 3, n = 2^20 | Q = 1.002484, V = 818.278 (mean 817.034) |
+| brownian variation | path 4, n = 2^0 | Q = 1.003009, V = 1.002 (mean 0.798) |
+| brownian variation | path 4, n = 2^5 | Q = 0.848619, V = 4.131 (mean 4.514) |
+| brownian variation | path 4, n = 2^10 | Q = 1.057676, V = 26.476 (mean 25.532) |
+| brownian variation | path 4, n = 2^15 | Q = 0.992477, V = 143.984 (mean 144.433) |
+| brownian variation | path 4, n = 2^20 | Q = 1.001578, V = 817.537 (mean 817.034) |
+| brownian variation | path 5, n = 2^0 | Q = 2.025360, V = 1.423 (mean 0.798) |
+| brownian variation | path 5, n = 2^5 | Q = 0.903631, V = 4.230 (mean 4.514) |
+| brownian variation | path 5, n = 2^10 | Q = 1.007500, V = 25.249 (mean 25.532) |
+| brownian variation | path 5, n = 2^15 | Q = 0.994230, V = 144.115 (mean 144.433) |
+| brownian variation | path 5, n = 2^20 | Q = 1.000592, V = 817.279 (mean 817.034) |

@@ -88,11 +88,24 @@ A chain forgets its start: its distribution tends to the one $\pi$ with $\pi P =
 
 Over 200 other seeds the standard scores of the share after 5 steps have mean 0.03 and variance 1.06, those of the variance 0.05 and 0.91: no bias is visible.
 
+### Brownian motion and quadratic variation
+
+On a mesh of $n$ steps the squared increments of a Brownian path add up to the elapsed time $t$, on every single path, while the absolute increments add up to infinity ([src/brownian.c](src/brownian.c), theory in [docs/theory/06-brownian-motion.md](docs/theory/06-brownian-motion.md)). Paths are drawn forwards or by halving the mesh, which refines one and the same path.
+
+![Quadratic variation while the mesh is halved](docs/theory/figures/brownian-quadratic.svg)
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| $\sum(\Delta B)^2$ of one path, $n = 2^{20}$, $t = 1$, 2.5, 0.2 | 0.99835, 2.49819, 0.19969 | $t$ | 1 % (0.17 %, 0.07 % and 0.15 % seen) |
+| Mean of $(Q_n - t)^2$ over 2000 paths, $t = 3$, $n = 1024$ | 0.01695 | $2t^2/n = 0.01758$ | 13 % (4 standard errors) |
+| $\sum\lvert\Delta B\rvert$, $n = 2^{20}$, $t = 1.5$ | 1000.18 | $\sqrt{2nt/\pi} = 1000.66$ | 0.3 % |
+| Mean of $B_sB_t$, 36 pairs, 50 000 paths, forward and refined | largest deviation 1.5 and 1.6 standard errors | $\min(s, t)$ | 4 standard errors |
+
 ## Running
 
 ```sh
 make               # build the tests and the figure generator
-make test          # the models against theory (about a second)
+make test          # the models against theory (a few seconds)
 make check         # build, tests and the theory handbook check
 make theory-figs   # regenerate docs/theory/figures and values.md
 make theory-check  # docs/theory against the code
@@ -102,7 +115,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Probability and stochastic processes: Brownian motion and quadratic variation, Itô's formula, Poisson process, Monte Carlo error and variance reduction.
+Probability and stochastic processes: Itô's formula, Poisson process, Monte Carlo error and variance reduction.
 
 ## License
 
