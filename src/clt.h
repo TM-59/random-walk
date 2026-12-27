@@ -13,7 +13,7 @@ double normal_cdf(double z);
 int clt_sample(Rng *r, int kind, long n, int reps, double *z);
 
 /* The Kolmogorov-Smirnov distance between the n numbers in x and the standard normal law; sorts x.
- * Returns -1 when n < 1. */
+ * Returns -1 when n < 1 and NAN when x holds a NAN. */
 double ks_normal(double *x, int n);
 
 /* sup |P(Z_n <= z) - Phi(z)| of the standardised sum of n steps, from the exact distribution of the

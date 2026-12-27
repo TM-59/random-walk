@@ -24,6 +24,8 @@ static void test_normal_distribution_function(void)
     CHECK_LE(fabs(normal_cdf(0) - 0.5), 1e-15);
     CHECK_LE(fabs(normal_cdf(1.959963984540054) - 0.975), 1e-14);
     CHECK_LE(fabs(normal_cdf(-2.3263478740408408) - 0.01), 1e-14);
+    double missing[3] = {-1, NAN, 1};
+    CHECK(isnan(ks_normal(missing, 3)));
 }
 
 /* S04: sqrt(R) D is above the 1 % point for one step and below it for 10 000 steps. */
