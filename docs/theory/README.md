@@ -11,6 +11,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 
 1. [The law of large numbers](01-law-of-large-numbers.md) — the uniform generator and the Kolmogorov–Smirnov test, the mean-square deviation $\sigma^2/n$, Chebyshev's inequality and the weak law
 2. [The central limit theorem](02-central-limit-theorem.md) — standardised sums against the normal law, the Kolmogorov–Smirnov test, the Berry–Esseen rate
+3. [Recurrence of random walks](03-recurrence.md) — visits and first returns, sure return in one and two dimensions, the return probability 0.3405 in three
 
 ## How the pieces depend on each other
 
@@ -20,6 +21,9 @@ flowchart TD
     S02 --> S03["S03 Chebyshev: P(|mean - mu| >= eps) <= sigma^2 / (n eps^2) -> 0"]
     S02 --> S04["S04 standardised sums tend to the normal law"]
     S04 --> S05["S05 Berry-Esseen: the distance is at most C rho / (sigma^3 sqrt n)"]
+    S01 --> S06["S06 returns: F = 1 - 1 / U, U the expected number of visits"]
+    S06 --> S07["S07 one and two dimensions: U is infinite, the walk returns surely"]
+    S06 --> S08["S08 three dimensions: U = 1.5164, a return with probability 0.3405"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -31,6 +35,9 @@ flowchart TD
 | S03 | Chebyshev: $P(\lvert \bar X_n - \mu \rvert \ge \varepsilon) \le \sigma^2/(n \varepsilon^2)$, so the probability tends to 0 for every $\varepsilon > 0$ (the weak law of large numbers) | [1](01-law-of-large-numbers.md) | `figures/chebyshev.svg` | `src/walk.c#lln_deviation` | `tests/test_walk.c#test_chebyshev_bound_and_weak_law` |
 | S04 | $P\big((S_n - n\mu)/(\sigma\sqrt{n}) \le z\big) \to \Phi(z)$: standardised sums of any step with finite variance pass a Kolmogorov–Smirnov test of normality once $n$ is large | [2](02-central-limit-theorem.md) | `figures/clt-cdf.svg`, `figures/clt-ks.svg` | `src/clt.c#clt_sample`, `src/clt.c#ks_normal`, `src/clt.c#normal_cdf` | `tests/test_clt.c#test_normal_distribution_function`, `tests/test_clt.c#test_sums_pass_the_normality_test_as_n_grows`, `tests/test_clt.c#test_standardised_sums_have_mean_zero_and_variance_one` |
 | S05 | Berry–Esseen: $d_n = \sup_z \lvert P(Z_n \le z) - \Phi(z) \rvert \le 0.4748\,\rho/(\sigma^3\sqrt{n})$; $\sqrt{n}\,d_n$ tends to $1/\sqrt{2\pi}$ for the sign step and to $1/(3\sqrt{2\pi})$ for the exponential step | [2](02-central-limit-theorem.md) | `figures/clt-distance.svg` | `src/clt.c#clt_distance` | `tests/test_clt.c#test_exact_distance_for_few_steps`, `tests/test_clt.c#test_distance_falls_like_one_over_root_n`, `tests/test_clt.c#test_berry_esseen_bound`, `tests/test_clt.c#test_sampled_distance_follows_the_exact_one` |
+| S06 | $u_n = \sum_{k=1}^n f_k u_{n-k}$ between the probabilities of being at the origin and of returning there for the first time; the walk returns with probability $1 - 1/\sum u_n$ | [3](03-recurrence.md) | `figures/polya-returned.svg` | `src/polya.c#polya_occupation`, `src/polya.c#polya_first_return` | `tests/test_polya.c#test_occupation_and_first_return_by_enumeration` |
+| S07 | On a line and in the plane $\sum u_n$ diverges, like $2\sqrt{n/\pi}$ and $\ln n/\pi$: the simple random walk is recurrent | [3](03-recurrence.md) | `figures/polya-visits.svg` | `src/polya.c#polya_occupation`, `src/polya.c#polya_first_return` | `tests/test_polya.c#test_one_dimension_returns_surely`, `tests/test_polya.c#test_two_dimensions_visits_grow_like_the_logarithm` |
+| S08 | In three dimensions $\sum u_n = 1.516386$ (Watson's integral): the walk is transient and returns with probability 0.340537 | [3](03-recurrence.md) | `figures/polya-3d.svg` | `src/polya.c#polya_visits`, `src/polya.c#polya_returns` | `tests/test_polya.c#test_three_dimensions_visits_against_the_closed_form`, `tests/test_polya.c#test_three_dimensions_return_probability_from_the_series`, `tests/test_polya.c#test_simulated_walks_return_as_often_as_predicted`, `tests/test_polya.c#test_simulated_returns_are_unbiased` |
 
 ## Checks and tolerances
 
@@ -50,6 +57,13 @@ Each sample is a run of the seeded generator. For S02 and S03 the deviation of $
 | `test_exact_distance_for_few_steps` | $d_1$, $d_2$ of the sign step and $d_1$ of the exponential step against 0.34134, 1/4 and 0.15866 | $1 \times 10^{-12}$ (relative) |
 | `test_distance_falls_like_one_over_root_n` | $\sqrt{n}\,d_n$ at $n = 10\,000$ against $1/\sqrt{2\pi}$ and $1/(3\sqrt{2\pi})$ | $1 \times 10^{-4}$; $1 \times 10^{-3}$ (relative) |
 | `test_berry_esseen_bound` | largest $\sqrt{n}\,d_n$ over $n \le 300$ against $0.4748\,\rho$ with $\rho = 1$ and $12/e - 2$ | $\le$ bound |
+| `test_occupation_and_first_return_by_enumeration` | $u_k$ and $f_k$ for $k \le 6$ in 1, 2 and 3 dimensions against the distribution moved over the lattice | $1 \times 10^{-14}$ (absolute) |
+| `test_one_dimension_returns_surely` | $n = 500$: visits against $(2n+1)u_n$; probability of no return against $u_n$; $u_n\sqrt{\pi n}$ against 1 | $1 \times 10^{-12}$; $1 \times 10^{-10}$; $1/n$ (relative) |
+| `test_two_dimensions_visits_grow_like_the_logarithm` | visits between $n = 500$ and 1000 against $\ln 2/\pi$; the return probability still grows | $1/500$ (relative); strictly |
+| `test_three_dimensions_visits_against_the_closed_form` | $U$ by quadrature against the product of gamma functions; $1 - 1/U$ against 0.340537 | $1 \times 10^{-9}$; $2 \times 10^{-6}$ (relative) |
+| `test_three_dimensions_return_probability_from_the_series` | $1 - 1/U$ from 500 exact terms and the tail against 0.340537 | $1 \times 10^{-4}$ (relative) |
+| `test_simulated_walks_return_as_often_as_predicted` | share of walks that return within 1000 steps, 1, 2 and 3 dimensions, against the exact probability | 4 standard errors |
+| `test_simulated_returns_are_unbiased` | standard scores of 100 seeds (2000 walks of 100 steps in space): mean and variance against 0 and 1 | 0.4; 0.57 (4 standard errors) |
 
 ## Public functions that state no law
 
