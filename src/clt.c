@@ -40,6 +40,9 @@ double ks_normal(double *x, int n)
     double d = 0;
     for (int i = 0; i < n; i++) {
         double p = normal_cdf(x[i]);
+        if (isnan(p)) {
+            return NAN;
+        }
         d = fmax(d, fmax((i + 1.0) / n - p, p - (double)i / n));
     }
     return d;
