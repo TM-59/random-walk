@@ -13,6 +13,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 2. [The central limit theorem](02-central-limit-theorem.md) — standardised sums against the normal law, the Kolmogorov–Smirnov test, the Berry–Esseen rate
 3. [Recurrence of random walks](03-recurrence.md) — visits and first returns, sure return in one and two dimensions, the return probability 0.3405 in three
 4. [The gambler's ruin](04-gamblers-ruin.md) — the probability of ruin and the length of the game
+5. [The stationary distribution of a Markov chain](05-markov-chain.md) — the stationary distribution, the second eigenvalue as the rate of convergence, averages along one run
 
 ## How the pieces depend on each other
 
@@ -27,6 +28,9 @@ flowchart TD
     S06 --> S08["S08 three dimensions: U = 1.5164, a return with probability 0.3405"]
     S01 --> S09["S09 gambler's ruin: h_i = ((q/p)^i - (q/p)^N) / (1 - (q/p)^N)"]
     S09 --> S10["S10 expected length of the game, i (N - i) when it is fair"]
+    S01 --> S11["S11 one stationary distribution, pi P = pi"]
+    S11 --> S12["S12 the distance from pi shrinks like lambda^t"]
+    S12 --> S13["S13 averages along a run: variance times (1 + lambda) / (1 - lambda)"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -43,6 +47,9 @@ flowchart TD
 | S08 | In three dimensions $\sum u_n = 1.516386$ (Watson's integral): the walk is transient and returns with probability 0.340537 | [3](03-recurrence.md) | `figures/polya-3d.svg` | `src/polya.c#polya_visits`, `src/polya.c#polya_returns` | `tests/test_polya.c#test_three_dimensions_visits_against_the_closed_form`, `tests/test_polya.c#test_three_dimensions_return_probability_from_the_series`, `tests/test_polya.c#test_simulated_walks_return_as_often_as_predicted`, `tests/test_polya.c#test_simulated_returns_are_unbiased` |
 | S09 | A player with $i$ of $N$ coins who wins each round with probability $p$ is ruined with probability $\frac{(q/p)^i - (q/p)^N}{1 - (q/p)^N}$, or $1 - i/N$ when $p = q$ | [4](04-gamblers-ruin.md) | `figures/ruin-probability.svg` | `src/ruin.c#ruin_probability`, `src/ruin.c#ruin_simulate` | `tests/test_ruin.c#test_closed_forms_solve_the_one_step_equations`, `tests/test_ruin.c#test_limits_of_the_ruin_probability`, `tests/test_ruin.c#test_simulated_ruin_within_the_confidence_interval`, `tests/test_ruin.c#test_simulated_ruin_is_unbiased` |
 | S10 | The game lasts $\frac{i}{q-p} - \frac{N}{q-p}\frac{1-(q/p)^i}{1-(q/p)^N}$ rounds on average, or $i(N - i)$ when $p = q$ | [4](04-gamblers-ruin.md) | `figures/ruin-duration.svg` | `src/ruin.c#ruin_duration`, `src/ruin.c#ruin_simulate` | `tests/test_ruin.c#test_closed_forms_solve_the_one_step_equations`, `tests/test_ruin.c#test_simulated_duration_within_the_confidence_interval` |
+| S11 | An irreducible finite chain has exactly one $\pi$ with $\pi P = \pi$: $(b, a)/(a+b)$ for two states, uniform on the ring, binomial for Ehrenfest's urn | [5](05-markov-chain.md) | `figures/markov-stationary.svg` | `src/markov.c#markov_stationary`, `src/markov.c#markov_step`, `src/markov.c#markov_run` | `tests/test_markov.c#test_stationary_distribution` |
+| S12 | The distance from $\pi$ falls like $\lambda^t$, $\lambda$ the second largest modulus of an eigenvalue: 0.6, 0.8117 and 0.9 for the three chains | [5](05-markov-chain.md) | `figures/markov-rate.svg` | `src/markov.c#markov_second_eigenvalue`, `src/markov.c#markov_distance` | `tests/test_markov.c#test_second_eigenvalue`, `tests/test_markov.c#test_distance_shrinks_by_the_second_eigenvalue`, `tests/test_markov.c#test_empirical_distribution_converges_at_the_predicted_rate` |
+| S13 | The time share of a state along one run has $n\,\mathrm{Var} \to \pi_0\pi_1(1+\lambda)/(1-\lambda)$ | [5](05-markov-chain.md) | `figures/markov-variance.svg` | `src/markov.c#markov_run` | `tests/test_markov.c#test_variance_of_the_time_average` |
 
 ## Checks and tolerances
 
@@ -74,6 +81,11 @@ Each sample is a run of the seeded generator. For S02 and S03 the deviation of $
 | `test_simulated_ruin_within_the_confidence_interval` | share of ruined players in 40 000 games, six choices of $p$, $i$, $N$ | 4 standard errors |
 | `test_simulated_duration_within_the_confidence_interval` | mean number of rounds of the same six | 4 standard errors |
 | `test_simulated_ruin_is_unbiased` | standard scores of 100 seeds (2000 games): mean and variance against 0 and 1 | 0.4; 0.57 (4 standard errors) |
+| `test_stationary_distribution` | $\pi$ of the three chains against the closed forms, and $\pi P$ against $\pi$ | $1 \times 10^{-14}$ (absolute, both together) |
+| `test_second_eigenvalue` | $\lambda$ of the three chains against $1 - a - b$, $(1 + \cos(2\pi/7))/2$ and $1 - 1/10$ | $1 \times 10^{-10}$ (relative) |
+| `test_distance_shrinks_by_the_second_eigenvalue` | $d(t)$ of two states against $0.25 \cdot 0.6^t$; $d(t+1)/d(t)$ of the ring at $t = 40$ and of the urn at $t = 100$ against $\lambda$ | $1 \times 10^{-10}$; $1 \times 10^{-8}$; $1 \times 10^{-4}$ (relative) |
+| `test_empirical_distribution_converges_at_the_predicted_rate` | a million runs of two states: share in state 0 after 1 to 5 steps; the rate from step 1 to step 5 against 0.6 | 4 standard errors; 2.2 % (4 standard errors) |
+| `test_variance_of_the_time_average` | 4000 stationary runs of 1000 steps: mean and $n$ times the variance of the time share; above 3 times the value of independent draws | 4 standard errors; $4\sqrt{2/4000}$ (relative) |
 
 ## Public functions that state no law
 
