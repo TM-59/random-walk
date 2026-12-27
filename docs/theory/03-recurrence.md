@@ -48,7 +48,7 @@ $$U = \int_0^\infty \left[e^{-t/3}I_0(t/3)\right]^3\mathrm{d}t = \frac{\sqrt{6}}
 
 ![Return probability in three dimensions](figures/polya-3d.svg)
 
-*Figure: probability of a return within $2n$ steps in three dimensions against $1/\sqrt{n}$: exact (line), simulated (dots), and the limit 0.3405 at the left edge (grey). The approach is a straight line in this scale.*
+*Figure: probability of a return within $2n$ steps in three dimensions against $1/\sqrt{n}$: exact (line), simulated (dots), and the limit 0.3405 at the left edge (grey). In this scale the approach to the limit is a straight line.*
 
 **Assumptions and where they break.** The number belongs to the simple cubic lattice; other lattices in space have other values, all below 1. Simulated walks have to be stopped: after $2n$ steps the missing probability is about $(1 - F)^2 \cdot 4(3/4\pi)^{3/2}/\sqrt{n}$, still 0.009 after 1000 steps, so a simulation is compared with the probability for its own length and not with the limit.
 

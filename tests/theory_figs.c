@@ -179,7 +179,7 @@ int main(int argc, char **argv)
                     "do not edit by hand.\n\nR = %d replications per point; every seed is fixed.\n\n"
                     "| Figure | Point | Value |\n|---|---|---|\n",
             REPS);
-    int bad = uniform() | deviation() | paths() | chebyshev() | figs_clt();
+    int bad = uniform() | deviation() | paths() | chebyshev() | figs_clt() | figs_polya();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

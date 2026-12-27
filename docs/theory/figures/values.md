@@ -112,3 +112,31 @@ R = 2000 replications per point; every seed is fixed.
 | clt distance | exponential, n = 2048 | d_n = 0.002938, sqrt(n) d_n = 0.132981 (limit 0.132981) |
 | clt distance | exponential, n = 4096 | d_n = 0.002078, sqrt(n) d_n = 0.132981 (limit 0.132981) |
 | clt distance | exponential, n = 8192 | d_n = 0.001469, sqrt(n) d_n = 0.132981 (limit 0.132981) |
+| polya returned | 1 D, 2 steps | simulated 0.50835, exact 0.50000, standard error 0.00354 |
+| polya returned | 1 D, 6 steps | simulated 0.68785, exact 0.68750, standard error 0.00328 |
+| polya returned | 1 D, 20 steps | simulated 0.82220, exact 0.82380, standard error 0.00269 |
+| polya returned | 1 D, 60 steps | simulated 0.89525, exact 0.89742, standard error 0.00215 |
+| polya returned | 1 D, 200 steps | simulated 0.94370, exact 0.94365, standard error 0.00163 |
+| polya returned | 1 D, 600 steps | simulated 0.96635, exact 0.96744, standard error 0.00125 |
+| polya returned | 1 D, 1200 steps | simulated 0.97660, exact 0.97697, standard error 0.00106 |
+| polya returned | 1 D, 2000 steps | simulated 0.98220, exact 0.98216, standard error 0.00094 |
+| polya visits | 1 D, 2000 steps | 35.695861 |
+| polya returned | 2 D, 2 steps | simulated 0.24695, exact 0.25000, standard error 0.00306 |
+| polya returned | 2 D, 6 steps | simulated 0.37080, exact 0.37109, standard error 0.00342 |
+| polya returned | 2 D, 20 steps | simulated 0.48440, exact 0.47960, standard error 0.00353 |
+| polya returned | 2 D, 60 steps | simulated 0.55350, exact 0.55462, standard error 0.00351 |
+| polya returned | 2 D, 200 steps | simulated 0.61985, exact 0.61696, standard error 0.00344 |
+| polya returned | 2 D, 600 steps | simulated 0.65240, exact 0.66093, standard error 0.00335 |
+| polya returned | 2 D, 1200 steps | simulated 0.68655, exact 0.68399, standard error 0.00329 |
+| polya returned | 2 D, 2000 steps | simulated 0.69680, exact 0.69912, standard error 0.00324 |
+| polya visits | 2 D, 2000 steps | 3.265321 |
+| polya returned | 3 D, 2 steps | simulated 0.16535, exact 0.16667, standard error 0.00264 |
+| polya returned | 3 D, 6 steps | simulated 0.23120, exact 0.22968, standard error 0.00297 |
+| polya returned | 3 D, 20 steps | simulated 0.27455, exact 0.27744, standard error 0.00317 |
+| polya returned | 3 D, 60 steps | simulated 0.30200, exact 0.30370, standard error 0.00325 |
+| polya returned | 3 D, 200 steps | simulated 0.32300, exact 0.32028, standard error 0.00330 |
+| polya returned | 3 D, 600 steps | simulated 0.33005, exact 0.32883, standard error 0.00332 |
+| polya returned | 3 D, 1200 steps | simulated 0.33225, exact 0.33226, standard error 0.00333 |
+| polya returned | 3 D, 2000 steps | simulated 0.33770, exact 0.33412, standard error 0.00334 |
+| polya visits | 3 D, 2000 steps | 1.501637 |
+| polya 3d | without a limit on the steps | visits 1.516386059, return probability 0.340537330 |

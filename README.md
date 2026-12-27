@@ -44,6 +44,20 @@ The sum of $n$ independent steps, measured in units of its own standard deviatio
 
 Over 100 other seeds per step the test at $n = 10\,000$ rejected 2, 1 and 0 times, as a 1 % test should.
 
+### Recurrence of random walks (Pólya)
+
+A walk to random neighbours of the integer lattice returns to its start surely in one and two dimensions, but only with probability 0.3405 in three ([src/polya.c](src/polya.c), theory in [docs/theory/03-recurrence.md](docs/theory/03-recurrence.md)). The probability comes from the exact step-by-step series, from Watson's integral and from simulated walks.
+
+![Probability that the walk has returned](docs/theory/figures/polya-returned.svg)
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| Return probability in 3D, integral | 0.340537330 | 0.340537 | $2 \times 10^{-6}$ |
+| The same from 500 terms of the series and its tail | 0.340539595 | 0.340537 | $1 \times 10^{-4}$ |
+| Share of 200 000 simulated walks back within 1000 steps, 3D | 0.32990 | 0.33147 (exact for 1000 steps) | 4 standard errors (1.5 seen) |
+| The same with 20 000 walks, 1D and 2D | 0.97525, 0.67610 | 0.97477, 0.67822 | 4 standard errors (0.4 and 0.6 seen) |
+| Visits gained in 2D from 1000 to 2000 steps | 0.220397 | $\ln 2/\pi = 0.220636$ | 0.2 % |
+
 ## Running
 
 ```sh
@@ -58,7 +72,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Probability and stochastic processes: Recurrence of random walks (Pólya), Gambler's ruin, Markov chain stationary distribution, Brownian motion and quadratic variation, Itô's formula, Poisson process, Monte Carlo error and variance reduction.
+Probability and stochastic processes: Gambler's ruin, Markov chain stationary distribution, Brownian motion and quadratic variation, Itô's formula, Poisson process, Monte Carlo error and variance reduction.
 
 ## License
 
