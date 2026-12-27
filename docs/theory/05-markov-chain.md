@@ -42,7 +42,7 @@ and for the two-state chain $\mu_t(0) - \pi_0 = (\mu_0(0) - \pi_0)\,\lambda^t$ h
 
 *Figure: $\log_{10} d(t)$ from state 0 for the three chains (lines), and for the two-state chain as measured on a million simulated runs (dots). The lines become straight with slope $\log_{10}\lambda$.*
 
-**Assumptions and where they break.** Without the lazy step the urn and a ring of even length alternate between even and odd states, $-1$ is an eigenvalue and $d(t)$ does not fall. A simulated distribution cannot follow the line for ever: with $R$ runs its own error is about $1/\sqrt{R}$, here $4 \times 10^{-4}$.
+**Assumptions and where they break.** Without the lazy step the urn and a ring of even length alternate between even and odd states, $-1$ is an eigenvalue and $d(t)$ does not fall. A simulated distribution cannot follow the line for ever: with $R$ runs its own error is about $1/\sqrt{R}$, here $4 \times 10^{-4}$. The dot at $t = 9$ is 3.4 of these errors low; 300 other seeds give a mean score of 0.01 there, so it is chance and was left as it came out.
 
 **Proof outline.** Reversibility makes $P$ symmetric after scaling with $\sqrt{\pi}$, so it has real eigenvalues $1 = \lambda_1 > \lambda_2 \ge \dots > -1$ and a full set of eigenvectors; expand $\mu_0 - \pi$ in them. The eigenvectors of the ring are cosines and sines; those of the urn come from its product structure, $N$ balls that forget independently. See Levin, Peres and Wilmer, sections 12.1 to 12.3.
 

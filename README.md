@@ -73,6 +73,21 @@ A player with $i$ of $N$ coins bets one coin a round until all or nothing is lef
 
 Every number is within 4 standard errors (the tolerance; the largest deviation seen is 1.7), and both formulas agree with a direct solution of the one-step equations to $1 \times 10^{-11}$.
 
+### The stationary distribution of a Markov chain
+
+A chain forgets its start: its distribution tends to the one $\pi$ with $\pi P = \pi$, and the distance shrinks per step by the second eigenvalue $\lambda$ ([src/markov.c](src/markov.c), theory in [docs/theory/05-markov-chain.md](docs/theory/05-markov-chain.md)). The same number says what averages along a single run are worth: with $\lambda = 0.6$, 1000 steps count as much as 250 independent draws.
+
+![Distance from the stationary distribution](docs/theory/figures/markov-rate.svg)
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| $\lambda$ of two states, a ring of 7 and an urn of 10 balls | 0.6, 0.811744901, 0.9 | $1 - a - b$, $(1 + \cos(2\pi/7))/2$, $1 - 1/10$ | $1 \times 10^{-10}$ |
+| Share of a million runs in state 0 after 1, 3 and 5 steps | 0.899882, 0.803983, 0.769426 | 0.900000, 0.804000, 0.769440 | 4 standard errors |
+| Rate from these shares, step 1 to step 5 | 0.60001 | 0.6 | 2.2 % |
+| $n\,\mathrm{Var}$ of the time share, 4000 runs of 1000 steps | 0.7336 | 0.7486 (0.1875 for independent draws) | 8.9 % |
+
+Over 200 other seeds the standard scores of the share after 5 steps have mean 0.03 and variance 1.06, those of the variance 0.05 and 0.91: no bias is visible.
+
 ## Running
 
 ```sh
@@ -87,7 +102,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Probability and stochastic processes: Markov chain stationary distribution, Brownian motion and quadratic variation, Itô's formula, Poisson process, Monte Carlo error and variance reduction.
+Probability and stochastic processes: Brownian motion and quadratic variation, Itô's formula, Poisson process, Monte Carlo error and variance reduction.
 
 ## License
 

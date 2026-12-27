@@ -176,3 +176,36 @@ R = 2000 replications per point; every seed is fixed.
 | ruin | p = 0.4, 14 of 20 coins | ruined 0.91360, formula 0.91248; rounds 61.501, formula 61.248 |
 | ruin | p = 0.4, 16 of 20 coins | ruined 0.80400, formula 0.80271; rounds 60.323, formula 60.271 |
 | ruin | p = 0.4, 18 of 20 coins | ruined 0.55995, formula 0.55572; rounds 46.047, formula 45.572 |
+| markov stationary | urn, 0 balls on the left | pi 0.000977, time share 0.000950 |
+| markov stationary | urn, 1 balls on the left | pi 0.009766, time share 0.010320 |
+| markov stationary | urn, 2 balls on the left | pi 0.043945, time share 0.044900 |
+| markov stationary | urn, 3 balls on the left | pi 0.117188, time share 0.118110 |
+| markov stationary | urn, 4 balls on the left | pi 0.205078, time share 0.204160 |
+| markov stationary | urn, 5 balls on the left | pi 0.246094, time share 0.243170 |
+| markov stationary | urn, 6 balls on the left | pi 0.205078, time share 0.203410 |
+| markov stationary | urn, 7 balls on the left | pi 0.117188, time share 0.116610 |
+| markov stationary | urn, 8 balls on the left | pi 0.043945, time share 0.046940 |
+| markov stationary | urn, 9 balls on the left | pi 0.009766, time share 0.010350 |
+| markov stationary | urn, 10 balls on the left | pi 0.000977, time share 0.001080 |
+| markov rate | two states, factor 0.6 | second eigenvalue 0.6000000000 |
+| markov rate | ring of 7, factor 0.8117 | second eigenvalue 0.8117449009 |
+| markov rate | urn with 10 balls, factor 0.9 | second eigenvalue 0.9000000000 |
+| markov rate | two states, t = 1 | simulated distance 0.150138, theory 0.150000 |
+| markov rate | two states, t = 2 | simulated distance 0.090012, theory 0.090000 |
+| markov rate | two states, t = 3 | simulated distance 0.053967, theory 0.054000 |
+| markov rate | two states, t = 4 | simulated distance 0.032470, theory 0.032400 |
+| markov rate | two states, t = 5 | simulated distance 0.019758, theory 0.019440 |
+| markov rate | two states, t = 6 | simulated distance 0.011397, theory 0.011664 |
+| markov rate | two states, t = 7 | simulated distance 0.007204, theory 0.006998 |
+| markov rate | two states, t = 8 | simulated distance 0.004541, theory 0.004199 |
+| markov rate | two states, t = 9 | simulated distance 0.001027, theory 0.002519 |
+| markov rate | two states, t = 10 | simulated distance 0.001365, theory 0.001512 |
+| markov variance | n = 1 | n Var = 0.1853, formula 0.1875 |
+| markov variance | n = 3 | n Var = 0.3837, formula 0.3825 |
+| markov variance | n = 10 | n Var = 0.6037, formula 0.6102 |
+| markov variance | n = 32 | n Var = 0.6876, formula 0.7061 |
+| markov variance | n = 100 | n Var = 0.7506, formula 0.7359 |
+| markov variance | n = 316 | n Var = 0.7405, formula 0.7455 |
+| markov variance | n = 1000 | n Var = 0.7188, formula 0.7486 |
+| markov variance | n = 3162 | n Var = 0.7671, formula 0.7496 |
+| markov variance | n = 10000 | n Var = 0.7640, formula 0.7499 |
