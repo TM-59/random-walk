@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 508" width="720" height="508" font-family="sans-serif" font-size="12">
+<rect width="720" height="508" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Expected length of the game with i of 20 coins</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">0</text>
+<line x1="196.0" y1="44" x2="196.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="300.0" x2="700" y2="300.0" stroke="#e3e3e3"/>
+<text x="196.0" y="382" text-anchor="middle" fill="#444">4</text>
+<text x="62" y="304.0" text-anchor="end" fill="#444">24</text>
+<line x1="322.0" y1="44" x2="322.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="236.0" x2="700" y2="236.0" stroke="#e3e3e3"/>
+<text x="322.0" y="382" text-anchor="middle" fill="#444">8</text>
+<text x="62" y="240.0" text-anchor="end" fill="#444">48</text>
+<line x1="448.0" y1="44" x2="448.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="172.0" x2="700" y2="172.0" stroke="#e3e3e3"/>
+<text x="448.0" y="382" text-anchor="middle" fill="#444">12</text>
+<text x="62" y="176.0" text-anchor="end" fill="#444">72</text>
+<line x1="574.0" y1="44" x2="574.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="108.0" x2="700" y2="108.0" stroke="#e3e3e3"/>
+<text x="574.0" y="382" text-anchor="middle" fill="#444">16</text>
+<text x="62" y="112.0" text-anchor="end" fill="#444">96</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">20</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">120</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">starting coins i</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">rounds</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="70.0,364.0 101.5,291.9 133.0,237.8 164.5,198.3 196.0,170.9 227.5,153.3 259.0,143.8 290.5,140.8 322.0,143.3 353.5,150.1 385.0,160.5 416.5,173.9 448.0,189.7 479.5,207.5 511.0,226.9 542.5,247.6 574.0,269.4 605.5,292.1 637.0,315.5 668.5,339.5 700.0,364.0 "/>
+<circle cx="133.0" cy="237.0" r="3.5" fill="#2ca02c"/>
+<circle cx="196.0" cy="171.2" r="3.5" fill="#2ca02c"/>
+<circle cx="259.0" cy="145.6" r="3.5" fill="#2ca02c"/>
+<circle cx="322.0" cy="144.9" r="3.5" fill="#2ca02c"/>
+<circle cx="385.0" cy="159.0" r="3.5" fill="#2ca02c"/>
+<circle cx="448.0" cy="190.3" r="3.5" fill="#2ca02c"/>
+<circle cx="511.0" cy="225.8" r="3.5" fill="#2ca02c"/>
+<circle cx="574.0" cy="269.3" r="3.5" fill="#2ca02c"/>
+<circle cx="637.0" cy="314.2" r="3.5" fill="#2ca02c"/>
+<polyline fill="none" stroke="#222222" stroke-width="2" points="70.0,364.0 101.5,313.3 133.0,268.0 164.5,228.0 196.0,193.3 227.5,164.0 259.0,140.0 290.5,121.3 322.0,108.0 353.5,100.0 385.0,97.3 416.5,100.0 448.0,108.0 479.5,121.3 511.0,140.0 542.5,164.0 574.0,193.3 605.5,228.0 637.0,268.0 668.5,313.3 700.0,364.0 "/>
+<circle cx="133.0" cy="267.4" r="3.5" fill="#222222"/>
+<circle cx="196.0" cy="196.4" r="3.5" fill="#222222"/>
+<circle cx="259.0" cy="140.8" r="3.5" fill="#222222"/>
+<circle cx="322.0" cy="103.6" r="3.5" fill="#222222"/>
+<circle cx="385.0" cy="99.4" r="3.5" fill="#222222"/>
+<circle cx="448.0" cy="105.3" r="3.5" fill="#222222"/>
+<circle cx="511.0" cy="140.6" r="3.5" fill="#222222"/>
+<circle cx="574.0" cy="193.1" r="3.5" fill="#222222"/>
+<circle cx="637.0" cy="267.7" r="3.5" fill="#222222"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="70.0,364.0 101.5,328.9 133.0,295.6 164.5,264.1 196.0,234.8 227.5,207.9 259.0,183.7 290.5,162.3 322.0,144.2 353.5,129.8 385.0,119.3 416.5,113.3 448.0,112.3 479.5,116.8 511.0,127.5 542.5,144.9 574.0,169.9 605.5,203.4 637.0,246.2 668.5,299.3 700.0,364.0 "/>
+<circle cx="133.0" cy="295.2" r="3.5" fill="#d62728"/>
+<circle cx="196.0" cy="236.0" r="3.5" fill="#d62728"/>
+<circle cx="259.0" cy="182.2" r="3.5" fill="#d62728"/>
+<circle cx="322.0" cy="144.3" r="3.5" fill="#d62728"/>
+<circle cx="385.0" cy="118.9" r="3.5" fill="#d62728"/>
+<circle cx="448.0" cy="110.4" r="3.5" fill="#d62728"/>
+<circle cx="511.0" cy="125.1" r="3.5" fill="#d62728"/>
+<circle cx="574.0" cy="170.0" r="3.5" fill="#d62728"/>
+<circle cx="637.0" cy="245.5" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,364.0 101.5,350.7 133.0,337.4 164.5,324.2 196.0,311.0 227.5,297.9 259.0,284.8 290.5,272.0 322.0,259.3 353.5,247.0 385.0,235.2 416.5,224.2 448.0,214.3 479.5,206.2 511.0,200.7 542.5,199.0 574.0,203.3 605.5,216.3 637.0,242.5 668.5,288.4 700.0,364.0 "/>
+<circle cx="133.0" cy="337.0" r="3.5" fill="#1f77b4"/>
+<circle cx="196.0" cy="311.3" r="3.5" fill="#1f77b4"/>
+<circle cx="259.0" cy="284.2" r="3.5" fill="#1f77b4"/>
+<circle cx="322.0" cy="259.1" r="3.5" fill="#1f77b4"/>
+<circle cx="385.0" cy="234.7" r="3.5" fill="#1f77b4"/>
+<circle cx="448.0" cy="213.8" r="3.5" fill="#1f77b4"/>
+<circle cx="511.0" cy="200.0" r="3.5" fill="#1f77b4"/>
+<circle cx="574.0" cy="203.1" r="3.5" fill="#1f77b4"/>
+<circle cx="637.0" cy="241.2" r="3.5" fill="#1f77b4"/>
+</g>
+<rect x="70" y="420" width="630" height="80" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#2ca02c" stroke-width="2"/><text x="98" y="437" fill="#222">p = 0.55</text>
+<circle cx="399" cy="433" r="4" fill="#2ca02c"/><text x="413" y="437" fill="#222">p = 0.55, 20 000 games</text>
+<line x1="76" y1="451" x2="92" y2="451" stroke="#222222" stroke-width="2"/><text x="98" y="455" fill="#222">p = 0.5</text>
+<circle cx="399" cy="451" r="4" fill="#222222"/><text x="413" y="455" fill="#222">p = 0.5, 20 000 games</text>
+<line x1="76" y1="469" x2="92" y2="469" stroke="#d62728" stroke-width="2"/><text x="98" y="473" fill="#222">p = 9/19</text>
+<circle cx="399" cy="469" r="4" fill="#d62728"/><text x="413" y="473" fill="#222">p = 9/19, 20 000 games</text>
+<line x1="76" y1="487" x2="92" y2="487" stroke="#1f77b4" stroke-width="2"/><text x="98" y="491" fill="#222">p = 0.4</text>
+<circle cx="399" cy="487" r="4" fill="#1f77b4"/><text x="413" y="491" fill="#222">p = 0.4, 20 000 games</text>
+</svg>

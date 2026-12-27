@@ -30,7 +30,7 @@ $$D_i = \frac{i}{q - p} - \frac{N}{q - p}\cdot\frac{1 - (q/p)^i}{1 - (q/p)^N} \q
 
 ![Expected length of the game](figures/ruin-duration.svg)
 
-*Figure: expected number of rounds for $N = 20$ against the stake $i$, formula (lines) and simulated games (dots). The fair game lasts longest.*
+*Figure: expected number of rounds for $N = 20$ against the stake $i$, formula (lines) and simulated games (dots). From half of the coins the fair game lasts longest; from a high stake a losing game can last longer than a fair one, because it takes back the lead first.*
 
 **Assumptions and where they break.** As in S09. The mean hides a long tail: with one coin against 999 the fair game lasts 999 rounds on average, although half of all games end in the first round.
 

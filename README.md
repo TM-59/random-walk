@@ -58,6 +58,21 @@ A walk to random neighbours of the integer lattice returns to its start surely i
 | The same with 20 000 walks, 1D and 2D | 0.97525, 0.67610 | 0.97477, 0.67822 | 4 standard errors (0.4 and 0.6 seen) |
 | Visits gained in 2D from 1000 to 2000 steps | 0.220397 | $\ln 2/\pi = 0.220636$ | 0.2 % |
 
+### The gambler's ruin
+
+A player with $i$ of $N$ coins bets one coin a round until all or nothing is left. The probability of ruin and the length of the game have closed forms ([src/ruin.c](src/ruin.c), theory in [docs/theory/04-gamblers-ruin.md](docs/theory/04-gamblers-ruin.md)). A bet on a colour in roulette with two zeros, $p = 9/19$, looks almost fair, but it turns an even chance at 10 of 20 coins into a ruin probability of 0.74.
+
+![Probability of ruin against the stake](docs/theory/figures/ruin-probability.svg)
+
+| Check (40 000 games) | Ruined | Formula | Rounds | Formula |
+|---|---|---|---|---|
+| $p = 1/2$, 10 of 20 coins | 0.50025 | 0.50000 | 100.12 | 100.00 |
+| $p = 9/19$, 10 of 20 coins | 0.74030 | 0.74147 | 92.31 | 91.76 |
+| $p = 0.49$, 50 of 100 coins | 0.88287 | 0.88083 | 1893.1 | 1904.1 |
+| $p = 0.6$, 3 of 20 coins | 0.29500 | 0.29608 | 55.46 | 55.39 |
+
+Every number is within 4 standard errors (the tolerance; the largest deviation seen is 1.7), and both formulas agree with a direct solution of the one-step equations to $1 \times 10^{-11}$.
+
 ## Running
 
 ```sh
@@ -72,7 +87,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Probability and stochastic processes: Gambler's ruin, Markov chain stationary distribution, Brownian motion and quadratic variation, Itô's formula, Poisson process, Monte Carlo error and variance reduction.
+Probability and stochastic processes: Markov chain stationary distribution, Brownian motion and quadratic variation, Itô's formula, Poisson process, Monte Carlo error and variance reduction.
 
 ## License
 
