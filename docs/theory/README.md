@@ -12,6 +12,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 1. [The law of large numbers](01-law-of-large-numbers.md) — the uniform generator and the Kolmogorov–Smirnov test, the mean-square deviation $\sigma^2/n$, Chebyshev's inequality and the weak law
 2. [The central limit theorem](02-central-limit-theorem.md) — standardised sums against the normal law, the Kolmogorov–Smirnov test, the Berry–Esseen rate
 3. [Recurrence of random walks](03-recurrence.md) — visits and first returns, sure return in one and two dimensions, the return probability 0.3405 in three
+4. [The gambler's ruin](04-gamblers-ruin.md) — the probability of ruin and the length of the game
 
 ## How the pieces depend on each other
 
@@ -24,6 +25,8 @@ flowchart TD
     S01 --> S06["S06 returns: F = 1 - 1 / U, U the expected number of visits"]
     S06 --> S07["S07 one and two dimensions: U is infinite, the walk returns surely"]
     S06 --> S08["S08 three dimensions: U = 1.5164, a return with probability 0.3405"]
+    S01 --> S09["S09 gambler's ruin: h_i = ((q/p)^i - (q/p)^N) / (1 - (q/p)^N)"]
+    S09 --> S10["S10 expected length of the game, i (N - i) when it is fair"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -38,6 +41,8 @@ flowchart TD
 | S06 | $u_n = \sum_{k=1}^n f_k u_{n-k}$ between the probabilities of being at the origin and of returning there for the first time; the walk returns with probability $1 - 1/\sum u_n$ | [3](03-recurrence.md) | `figures/polya-returned.svg` | `src/polya.c#polya_occupation`, `src/polya.c#polya_first_return` | `tests/test_polya.c#test_occupation_and_first_return_by_enumeration` |
 | S07 | On a line and in the plane $\sum u_n$ diverges, like $2\sqrt{n/\pi}$ and $\ln n/\pi$: the simple random walk is recurrent | [3](03-recurrence.md) | `figures/polya-visits.svg` | `src/polya.c#polya_occupation`, `src/polya.c#polya_first_return` | `tests/test_polya.c#test_one_dimension_returns_surely`, `tests/test_polya.c#test_two_dimensions_visits_grow_like_the_logarithm` |
 | S08 | In three dimensions $\sum u_n = 1.516386$ (Watson's integral): the walk is transient and returns with probability 0.340537 | [3](03-recurrence.md) | `figures/polya-3d.svg` | `src/polya.c#polya_visits`, `src/polya.c#polya_returns` | `tests/test_polya.c#test_three_dimensions_visits_against_the_closed_form`, `tests/test_polya.c#test_three_dimensions_return_probability_from_the_series`, `tests/test_polya.c#test_simulated_walks_return_as_often_as_predicted`, `tests/test_polya.c#test_simulated_returns_are_unbiased` |
+| S09 | A player with $i$ of $N$ coins who wins each round with probability $p$ is ruined with probability $\frac{(q/p)^i - (q/p)^N}{1 - (q/p)^N}$, or $1 - i/N$ when $p = q$ | [4](04-gamblers-ruin.md) | `figures/ruin-probability.svg` | `src/ruin.c#ruin_probability`, `src/ruin.c#ruin_simulate` | `tests/test_ruin.c#test_closed_forms_solve_the_one_step_equations`, `tests/test_ruin.c#test_limits_of_the_ruin_probability`, `tests/test_ruin.c#test_simulated_ruin_within_the_confidence_interval`, `tests/test_ruin.c#test_simulated_ruin_is_unbiased` |
+| S10 | The game lasts $\frac{i}{q-p} - \frac{N}{q-p}\frac{1-(q/p)^i}{1-(q/p)^N}$ rounds on average, or $i(N - i)$ when $p = q$ | [4](04-gamblers-ruin.md) | `figures/ruin-duration.svg` | `src/ruin.c#ruin_duration`, `src/ruin.c#ruin_simulate` | `tests/test_ruin.c#test_closed_forms_solve_the_one_step_equations`, `tests/test_ruin.c#test_simulated_duration_within_the_confidence_interval` |
 
 ## Checks and tolerances
 
@@ -64,6 +69,11 @@ Each sample is a run of the seeded generator. For S02 and S03 the deviation of $
 | `test_three_dimensions_return_probability_from_the_series` | $1 - 1/U$ from 500 exact terms and the tail against 0.340537 | $1 \times 10^{-4}$ (relative) |
 | `test_simulated_walks_return_as_often_as_predicted` | share of walks that return within 1000 steps, 1, 2 and 3 dimensions, against the exact probability | 4 standard errors |
 | `test_simulated_returns_are_unbiased` | standard scores of 100 seeds (2000 walks of 100 steps in space): mean and variance against 0 and 1 | 0.4; 0.57 (4 standard errors) |
+| `test_closed_forms_solve_the_one_step_equations` | $N = 50$, every $i$, $p = 0.3, 0.49, 0.5, 0.55$: ruin probability and duration against elimination | $1 \times 10^{-12}$; $1 \times 10^{-9}$ (absolute) |
+| `test_limits_of_the_ruin_probability` | fair game; $p = 1/2 + 10^{-9}$; $N = 400$ with $p = 0.6$ against $(q/p)^i$; $N = 4000$ with $p = 0.4$ against 1 | $1 \times 10^{-15}$; $1 \times 10^{-6}$; $1 \times 10^{-12}$ (relative) |
+| `test_simulated_ruin_within_the_confidence_interval` | share of ruined players in 40 000 games, six choices of $p$, $i$, $N$ | 4 standard errors |
+| `test_simulated_duration_within_the_confidence_interval` | mean number of rounds of the same six | 4 standard errors |
+| `test_simulated_ruin_is_unbiased` | standard scores of 100 seeds (2000 games): mean and variance against 0 and 1 | 0.4; 0.57 (4 standard errors) |
 
 ## Public functions that state no law
 
